@@ -1,0 +1,9 @@
+venv
+.git
+.gitignore
+.vscode
+node_modules
+**/__pycache__
+**/*.pyc
+backend/venv
+frontend/node_modules

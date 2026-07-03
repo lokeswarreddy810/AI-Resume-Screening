@@ -1,0 +1,1 @@
+from app.modules.candidate.router import router

@@ -1,0 +1,21 @@
+# Python
+backend/venv/
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Node
+frontend/node_modules/
+node_modules/
+dist/
+
+# Uploads
+backend/app/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

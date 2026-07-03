@@ -1,0 +1,63 @@
+services:
+
+  mysql:
+
+    image: mysql:8.0
+
+    container_name: ai_mysql
+
+    restart: always
+
+    environment:
+
+      MYSQL_ROOT_PASSWORD: 1234
+
+      MYSQL_DATABASE: ai_resume_db
+
+    # ports:
+
+    #   - "3306:3306"
+
+    volumes:
+
+      - mysql_data:/var/lib/mysql
+
+  backend:
+
+    build: ./backend
+
+    container_name: ai_backend
+
+    restart: always
+
+    depends_on:
+
+      - mysql
+
+    ports:
+
+      - "8000:8000"
+
+    environment:
+
+      DATABASE_URL: mysql+pymysql://root:1234@mysql:3306/ai_resume_db
+
+  frontend:
+
+    build: ./frontend
+
+    container_name: ai_frontend
+
+    restart: always
+
+    depends_on:
+
+      - backend
+
+    ports:
+
+      - "5173:5173"
+
+volumes:
+
+  mysql_data:
